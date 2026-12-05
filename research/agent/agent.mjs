@@ -102,7 +102,28 @@ const TOOLS = {
       ]);
       out[label] = { topCrimeCategories: crime, sidewalkReports: waste };
     }
-    return { neighborhood: DATASF_NAME, source: 'DataSF: SFPD incident reports (wg3w-h783) and SF 311 cases (vw6y-z8j6)', ...out };
+    // Do the arithmetic here so the model never has to: per-category change with an explicit direction.
+    const asMap = (rows, key) => Object.fromEntries((rows ?? []).map((r) => [r[key], Number(r.n)]));
+    const change = (a, b) => {
+      const d = a - b;
+      const pct = b ? Math.round((d / b) * 100) : null;
+      return { last90: a, previous90: b, change: d, direction: d > 0 ? 'up' : d < 0 ? 'down' : 'flat', pct };
+    };
+    const crimeNow = asMap(out.last_90_days.topCrimeCategories, 'incident_category');
+    const crimeBefore = asMap(out.previous_90_days.topCrimeCategories, 'incident_category');
+    const wasteNow = asMap(out.last_90_days.sidewalkReports, 'service_details');
+    const wasteBefore = asMap(out.previous_90_days.sidewalkReports, 'service_details');
+    const changes = {
+      crimeByCategory: Object.fromEntries([...new Set([...Object.keys(crimeNow), ...Object.keys(crimeBefore)])].map((k) => [k, change(crimeNow[k] ?? 0, crimeBefore[k] ?? 0)])),
+      humanWasteReports: change(wasteNow.human_waste_or_urine ?? 0, wasteBefore.human_waste_or_urine ?? 0),
+      needleReports: change(wasteNow.needles_less_than_20 ?? 0, wasteBefore.needles_less_than_20 ?? 0),
+    };
+    return {
+      neighborhood: DATASF_NAME,
+      source: 'DataSF: SFPD incident reports (wg3w-h783) and SF 311 cases (vw6y-z8j6)',
+      note: 'Use `changes` for comparisons: `direction` is already computed (up/down/flat), do not recompute.',
+      changes,
+    };
   },
 };
 
@@ -147,7 +168,7 @@ async function chat(messages) {
       messages,
       tools: TOOL_SPECS.map((t) => ({ type: 'function', function: t })),
       tool_choice: 'auto',
-      max_tokens: 2500,
+      max_tokens: 4000,
       temperature: 0.3,
       provider: { min_privacy: process.env.TR_MIN_PRIVACY ?? 'no_store' }, // fail closed if no no-store route exists
       ...EXTRA_BODY,
@@ -155,8 +176,25 @@ async function chat(messages) {
   });
   const routing = data?.trustedrouter?.routing;
   log(`llm ${MODEL} ${Date.now() - t0}ms${routing?.selected_provider ? ` via ${routing.selected_provider}` : ''}`);
-  return data.choices?.[0]?.message ?? { role: 'assistant', content: '' };
+  const choice = data.choices?.[0] ?? {};
+  return { message: choice.message ?? { role: 'assistant', content: '' }, finish: choice.finish_reason };
 }
+
+/** Some hosts answer with the brief as JSON text instead of a tool call; accept it if it has the right shape. */
+function briefFromText(text) {
+  const start = String(text ?? '').indexOf('{');
+  const end = String(text ?? '').lastIndexOf('}');
+  if (start < 0 || end <= start) return null;
+  try {
+    const obj = JSON.parse(String(text).slice(start, end + 1));
+    return obj && typeof obj.summary === 'string' && obj.safetyTrend ? obj : null;
+  } catch {
+    return null;
+  }
+}
+
+const SHORTER =
+  'Call save_brief again with a SHORTER brief: summary under 90 words, at most 5 items per list, each under 25 words.';
 
 function urlsIn(value) {
   return [...JSON.stringify(value).matchAll(/https?:\/\/[^\s"'<>)\]]+/g)].map((m) => m[0].replace(/[.,]+$/, ''));
@@ -172,21 +210,33 @@ async function main() {
   const seenUrls = new Set();
 
   for (let step = 1; step <= MAX_STEPS; step++) {
-    const msg = await chat(messages);
+    const { message: msg, finish } = await chat(messages);
     messages.push(msg);
-    const calls = msg.tool_calls ?? [];
+    let calls = msg.tool_calls ?? [];
     if (!calls.length) {
-      messages.push({ role: 'user', content: 'Use the tools, then finish by calling save_brief with the JSON brief.' });
-      continue;
+      const fromText = briefFromText(msg.content);
+      if (!fromText) {
+        messages.push({
+          role: 'user',
+          content: finish === 'length' ? `Your reply was cut off. ${SHORTER}` : 'Use the tools, then finish by calling save_brief with the JSON brief.',
+        });
+        continue;
+      }
+      calls = [{ id: 'text-brief', function: { name: 'save_brief', arguments: JSON.stringify(fromText) } }];
     }
     for (const call of calls) {
       const name = call.function?.name;
-      let args = {};
+      let args = null;
       try {
         args = JSON.parse(call.function?.arguments || '{}');
       } catch {
-        /* model sent invalid JSON; the tool will report it */
+        args = null; // invalid or cut-off JSON
       }
+      if (name === 'save_brief' && (!args || typeof args.summary !== 'string' || !args.safetyTrend)) {
+        if (call.id !== 'text-brief') messages.push({ role: 'tool', tool_call_id: call.id, content: `Invalid or incomplete brief (was it cut off?). ${SHORTER}` });
+        continue;
+      }
+      args ??= {};
       if (name === 'save_brief') {
         // Keep only sources the agent actually saw, so the brief can't cite invented URLs.
         const cited = urlsIn(args);

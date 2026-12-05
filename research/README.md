@@ -2,7 +2,7 @@
 
 A standalone sub-agent that does the slow, multi-step research our API can't do in a 60-second function. For each San Francisco neighborhood it spins up its own **boat.dev** sandbox, lets an LLM agent dig through official data and the live web, and writes a cited research brief: *Is it getting safer? What's changing? What do locals wish they'd known?*
 
-> **Status:** standalone by design. It isn't wired into the app or the API and never touches their database, so it can't affect the live product. The agent loop has been run locally (see [`examples/glen-park.json`](examples/glen-park.json)). The boat.dev orchestration is written and typechecked against `@boatdev/sdk` 1.15 but hasn't been run against a boat account yet.
+> **Status:** standalone by design. It isn't wired into the app or the API and never touches their database, so it can't affect the live product. **It has run end to end on boat.dev:** a real sandbox researched the Mission in 93 s for $0.0004 of machine time and returned [`examples/mission.boat.json`](examples/mission.boat.json) with 11 verified sources. That run used test mode (`--keys-from-env`) with W&B's Qwen 3.8 standing in for qwen4-max, as the receipt says; the production path uses qwen4-max on TrustedRouter with keys behind boat's credentials proxy.
 
 ## How it works
 
@@ -19,7 +19,7 @@ flowchart LR
 
 1. **`src/orchestrator.ts`** (runs on your machine) creates one *small* boat.dev sandbox per neighborhood with the TypeScript SDK. The agent files are passed straight into `create()` (`files`), along with per-sandbox `env` (`HOOD_ID`, `HOOD_NAME`, `DATASF_NAME`), a `ttlSeconds` safety stop, labels and an idempotency key. Starts are paced 6 s apart and `429`s are retried with the same key, so a retry never makes a second sandbox.
 2. **`agent/agent.mjs`** (runs inside the sandbox, Node only, no dependencies) is a tool-calling loop on TrustedRouter's OpenAI-compatible API with `qwen/qwen4-max`. Tools:
-   - `city_stats`: DataSF counts for this neighborhood, last 90 days vs the previous 90.
+   - `city_stats`: DataSF counts for this neighborhood, last 90 days vs the previous 90, with the changes (count, %, up/down) computed in code so the model never does arithmetic.
    - `web_search` / `read_page`: context.dev search and page-to-Markdown.
    - `reddit_search`: context.dev Reddit parser over r/AskSF and r/sanfrancisco.
    - `news_search`: context.dev News.
@@ -49,6 +49,15 @@ npx tsx src/orchestrator.ts run mission tenderloin glen-park
 npx tsx src/orchestrator.ts run --all --concurrency 4
 ```
 
+Quick test without touching your boat account settings: `--keys-from-env` passes the keys into each sandbox as plain env vars instead of custom APIs (simpler, but the sandbox then holds real keys), and can point the agent at another OpenAI-compatible host:
+
+```bash
+RESEARCH_LLM_BASE_URL=https://api.trustedrouter.com/v1 RESEARCH_LLM_KEY=sk-tr-v1-... CONTEXT_DEV_API_KEY=ctxt_... \
+npx tsx src/orchestrator.ts run mission --no-snapshot --keys-from-env
+```
+
+Behind an HTTPS proxy, run with `NODE_USE_ENV_PROXY=1`; the orchestrator then uses Node's fetch instead of the SDK's direct HTTP/2 connection.
+
 Test the agent loop alone, without boat.dev (point it at any OpenAI-compatible host):
 
 ```bash
@@ -60,10 +69,10 @@ TRUSTEDROUTER_KEY=sk-tr-v1-... CONTEXT_DEV_KEY=ctxt_... node agent/agent.mjs
 
 One brief per neighborhood ([`src/schema.ts`](src/schema.ts)): `summary`, `safetyTrend` (direction + evidence + sources), `whatsChanging` (dated items), `livingTips`, `bestFor`, `watchOutFor`, verified `sources`, and a `receipt` (model, gateway, privacy floor, steps, dropped URLs).
 
-Excerpt from [`examples/glen-park.json`](examples/glen-park.json) (a local test run with a stand-in model):
+Excerpt from [`examples/mission.boat.json`](examples/mission.boat.json), produced in a boat.dev sandbox (test mode, stand-in model):
 
-> *Safety trend: improving.* DataSF: in the last 90 days Glen Park logged 9 larceny-theft, 7 motor-vehicle theft, 5 burglary and 5 assault incidents, versus 14, 5, 6 and 8 in the prior 90 days…
+> *Safety trend: steady.* DataSF last 90 days vs the prior 90: drug offenses 591 vs 582 (+2%), larceny 351 vs 374 (−6%), assault 219 vs 234 (−6%); human-waste reports up 7% (2,637 vs 2,463)…
 >
-> *What's changing:* eight four-story townhouses proposed for the Kern Street lot near BART (Apr 2026); new small businesses on Chenery (May 2026)…
->
-> *Living tip:* protect your car from relay attacks; locals report weekend break-ins around 3–5 am…
+> *What's changing:* a $12.25M city plan adds nighttime patrols, lighting and ambassadors near the BART plazas; the 152-unit 321 Florida project breaks ground…
+
+An earlier local run (no sandbox) is in [`examples/glen-park.json`](examples/glen-park.json).

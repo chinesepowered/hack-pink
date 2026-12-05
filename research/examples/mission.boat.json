@@ -1,0 +1,152 @@
+{
+  "hoodId": "mission",
+  "name": "the Mission District",
+  "generatedAt": "2026-12-05T02:58:57.217Z",
+  "summary": "The Mission is a dense, walkable, food-rich neighborhood with strong transit (BART, Muni, Caltrain nearby) but persistent street-level issues: public drug use, larceny, and car break-ins. City data shows crime roughly steady over the last 90 days, with a $12.25M safety plan now targeting the 24th St and 16th St BART areas. Major affordable-housing construction (La Maravilla) and new restaurant openings are reshaping the area. Best for people who want urban energy and don't need a car; budget for parking and street noise if you do.",
+  "safetyTrend": {
+    "direction": "steady",
+    "evidence": "DataSF last 90 days vs prior 90: drug offenses 591 vs 582 (+2%), larceny 351 vs 374 (-6%), assault 219 vs 234 (-6%), malicious mischief 145 vs 159 (-9%); human-waste 311 reports up 7% (2,637 vs 2,463), needle reports flat (165 vs 168). A $12.25M city plan adds nighttime patrols, lighting and community ambassadors near 24th St and 16th St BART stations.",
+    "sources": [
+      "https://www.sfgov.org/services/sf-crime-maps",
+      "https://ktvu.com/news/san-francisco-announces-12-million-plan-improve-safety-near-mission-district-trouble-spots",
+      "https://sfchronicle.com/sf/article/lurie-new-funding-for-mission-district-chaos-22517146.php"
+    ]
+  },
+  "whatsChanging": [
+    {
+      "item": "$12.25M safety plan: more nighttime patrols, lighting, ambassadors near 24th & 16th St BART stations",
+      "date": "2026-11",
+      "source": "https://ktvu.com/news/san-francisco-announces-12-million-plan-improve-safety-near-mission-district-trouble-spots"
+    },
+    {
+      "item": "La Maravilla: 382-unit affordable housing at 16th & Mission under construction since early 2026, done late 2027",
+      "date": "2026-05",
+      "source": "https://sfyimby.com/2026/05/construction-officially-starts-for-la-maravilla-in-mission-district-san-francisco.html"
+    },
+    {
+      "item": "152-unit 321 Florida project breaks ground on a former Mission parking lot",
+      "date": "2026-10",
+      "source": "https://missionlocal.org/2026/10/san-francisco-mission-district-321-florida-housing-project"
+    },
+    {
+      "item": "BART 24th St\u2013Daly City track closure Nov 14\u201315, 2026 (bus bridge); station elevator closed through late Oct 2026",
+      "date": "2026-11",
+      "source": "https://www.bart.gov/news/articles/2026/news20261015"
+    },
+    {
+      "item": "New Valencia St openings: Mission's Kitchen (Apr 2026), Delam, plus a maker space on 20th St",
+      "date": "2026-11",
+      "source": "https://missionlocal.org/2026/11/new-maker-space-on-20th-street-and-a-chinese-filipino-bakery-coming-to-mission-bernal"
+    }
+  ],
+  "livingTips": [
+    {
+      "tip": "Street parking is first-come, first-served and hard; 3-day max, street-sweeping tows \u2014 locals suggest a garage or monthly spot",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1qe5mv9/mission_district/"
+    },
+    {
+      "tip": "If you keep a car, park in a garage to avoid DPT and window smashers",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1qe5mv9/mission_district/"
+    },
+    {
+      "tip": "24th St/Mission BART is a hotspot: escalator/elevator outages and weekend closures \u2014 plan bus backups",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1x5493n/why_isnt_the_24th_street_bart_escalator_fixed_yet/"
+    },
+    {
+      "tip": "Street-facing bedrooms get loud on busy blocks; expect traffic noise and consider soundproofing",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1tp7o8f/reducing_street_noise/"
+    },
+    {
+      "tip": "Walk briskly and stay aware at night, especially near the BART stations; many residents report fine days otherwise",
+      "source": "https://www.reddit.com/r/AskSF/comments/1v9dhcr/just_moved_in_by_the_corner_on_mission_6th_tips/"
+    }
+  ],
+  "bestFor": [
+    "Walkable, car-free urban living with top-tier food on Valencia and 24th",
+    "Strong transit: BART, Muni, and nearby Caltrain",
+    "Young professionals wanting nightlife, murals, and a dense social scene",
+    "People who can tolerate street-level chaos in exchange for character and energy"
+  ],
+  "watchOutFor": [
+    "Public drug use and encampments, especially near BART stations (311 human-waste reports up 7%)",
+    "Car break-ins and larceny \u2014 avoid street parking if possible",
+    "Construction noise from La Maravilla and 321 Florida through 2027\u201328",
+    "BART 24th St station disruptions: elevator/escalator outages and weekend track closures",
+    "Rent pressure: non-stabilized units seeing large increases (e.g., +$700/mo reported)"
+  ],
+  "sources": [
+    {
+      "url": "https://www.sfgov.org/services/sf-crime-maps",
+      "title": "SF Crime Maps (DataSF)",
+      "kind": "city"
+    },
+    {
+      "url": "https://ktvu.com/news/san-francisco-announces-12-million-plan-improve-safety-near-mission-district-trouble-spots",
+      "title": "SF announces $12M plan to improve safety near Mission trouble spots",
+      "kind": "news",
+      "date": "2026-11"
+    },
+    {
+      "url": "https://sfchronicle.com/sf/article/lurie-new-funding-for-mission-district-chaos-22517146.php",
+      "title": "Mayor Lurie to direct $12M to counter chaos in the Mission",
+      "kind": "news",
+      "date": "2026-11"
+    },
+    {
+      "url": "https://sfyimby.com/2026/05/construction-officially-starts-for-la-maravilla-in-mission-district-san-francisco.html",
+      "title": "Construction starts for La Maravilla in the Mission",
+      "kind": "web",
+      "date": "2026-05"
+    },
+    {
+      "url": "https://missionlocal.org/2026/10/san-francisco-mission-district-321-florida-housing-project",
+      "title": "152-unit Mission District project to break ground",
+      "kind": "web",
+      "date": "2026-10"
+    },
+    {
+      "url": "https://www.bart.gov/news/articles/2026/news20261015",
+      "title": "BART bus bridge: 24th St Mission\u2013Daly City closure Nov 14\u201315, 2026",
+      "kind": "web",
+      "date": "2026-10"
+    },
+    {
+      "url": "https://missionlocal.org/2026/11/new-maker-space-on-20th-street-and-a-chinese-filipino-bakery-coming-to-mission-bernal",
+      "title": "New maker space on 20th St, new bakery coming to Mission-Bernal",
+      "kind": "web",
+      "date": "2026-11"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1qe5mv9/mission_district/",
+      "title": "Mission District parking tips (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2025-01"
+    },
+    {
+      "url": "https://www.reddit.com/r/AskSF/comments/1v9dhcr/just_moved_in_by_the_corner_on_mission_6th_tips/",
+      "title": "Just moved in by Mission & 6th \u2014 tips welcome (r/AskSF)",
+      "kind": "reddit",
+      "date": "2026-07"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1ta9u9u/were_on_week_two_of_the_mayors_reset_center/",
+      "title": "RESET center initiative: view from the Mission (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2026-05"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1x5493n/why_isnt_the_24th_street_bart_escalator_fixed_yet/",
+      "title": "24th St BART escalator out of order (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2026-10"
+    }
+  ],
+  "receipt": {
+    "model": "Qwen/Qwen3.8-27B",
+    "gateway": "api.inference.wandb.ai",
+    "minPrivacy": "no_store",
+    "steps": 7,
+    "droppedUnseenUrls": 0,
+    "note": "Generated inside a real boat.dev sandbox (bx_32cmuqqj, small, 93 s, $0.0004) by src/orchestrator.ts in --keys-from-env test mode, with W&B Qwen3.8-27B standing in for qwen/qwen4-max on TrustedRouter."
+  }
+}

@@ -118,7 +118,8 @@ Our API answers in seconds; some questions need minutes. *Is this neighborhood g
 - **Orchestrator:** [`research/src/orchestrator.ts`](research/src/orchestrator.ts), written with `@boatdev/sdk`, creates a small sandbox per neighborhood (agent files and env passed into `create()`, a TTL safety stop, starts paced under plan limits, 429-safe idempotency keys). It streams logs with `runCommand`, collects `brief.json` with `readText`, validates it, records the sandbox cost and deletes the sandbox.
 - **Keys stay out of sandboxes:** the TrustedRouter and context.dev keys are boat **custom APIs** behind boat's **AI credentials proxy**; a sandbox only sees placeholders and proxy base URLs.
 - **Privacy boundary:** the agent only handles public data (a neighborhood name and public pages). User text from the app never goes through it.
-- **Status:** kept standalone on purpose so it can't affect the live product (no app or API changes, no database writes). The agent loop has been run locally ([sample brief for Glen Park](research/examples/glen-park.json)); the boat.dev orchestration typechecks against `@boatdev/sdk` 1.15 and is ready to run with a boat API key. Details in [`research/README.md`](research/README.md).
+- **Ran for real on boat.dev:** a small sandbox researched the Mission in 93 seconds for **$0.0004** of machine time and returned a brief with 11 verified sources ([`mission.boat.json`](research/examples/mission.boat.json)): the $12.25M BART-plaza safety plan, the 152-unit 321 Florida project, and 90-day DataSF changes. That run used test mode with a stand-in model (shown in its receipt); production runs use qwen4-max on TrustedRouter.
+- **Status:** kept standalone on purpose so it can't affect the live product (no app or API changes, no database writes). Details in [`research/README.md`](research/README.md).
 
 ---
 

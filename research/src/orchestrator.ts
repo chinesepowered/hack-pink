@@ -32,8 +32,32 @@ const boat = new BoatApi(
   new Configuration({
     basePath: process.env.BOAT_API_BASE ?? 'https://boat.dev/api/v1',
     accessToken: process.env.BOAT_API_KEY ?? '',
+    // The SDK's default fetch opens HTTP/2 connections directly. Behind an HTTP(S) proxy, use Node's fetch
+    // (HTTP/1.1 through the proxy; run with NODE_USE_ENV_PROXY=1) instead.
+    ...(process.env.HTTPS_PROXY || process.env.https_proxy ? { fetchApi: globalThis.fetch } : {}),
   }),
 );
+
+/**
+ * --keys-from-env (testing only): pass the LLM + context.dev keys into each sandbox as plain env vars instead of
+ * boat custom APIs behind the credentials proxy. Simpler (no account settings change) but the sandbox then holds
+ * real keys, so the default stays the proxy. Also lets a test point the agent at another OpenAI-compatible host.
+ */
+let KEYS_FROM_ENV = false;
+function testKeysEnv(): Record<string, string> {
+  if (!KEYS_FROM_ENV) return {};
+  const base = process.env.RESEARCH_LLM_BASE_URL ?? 'https://api.trustedrouter.com/v1';
+  const key = process.env.RESEARCH_LLM_KEY ?? process.env.TRUSTEDROUTER_API_KEY;
+  const cd = process.env.CONTEXT_DEV_API_KEY;
+  if (!key || !cd) throw new Error('--keys-from-env needs RESEARCH_LLM_KEY (or TRUSTEDROUTER_API_KEY) and CONTEXT_DEV_API_KEY');
+  return {
+    TRUSTEDROUTER_KEY_BASE_URL: base,
+    TRUSTEDROUTER_KEY: key,
+    CONTEXT_DEV_KEY: cd,
+    LLM_GATEWAY: base.includes('trustedrouter.com') ? 'TrustedRouter' : new URL(base).host,
+    ...(process.env.RESEARCH_EXTRA_BODY ? { EXTRA_BODY: process.env.RESEARCH_EXTRA_BODY } : {}),
+  };
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const log = (id: string, ...a: unknown[]) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${id.padEnd(28)}`, ...a);
@@ -73,6 +97,7 @@ async function createSandbox(hood: Hood, useSnapshot: boolean) {
           TR_MIN_PRIVACY: 'no_store',
           LLM_GATEWAY: 'TrustedRouter (key injected by the boat.dev credentials proxy)',
           OUT_DIR: `/home/user/${REMOTE_DIR}/out`,
+          ...testKeysEnv(),
         },
       });
       return created.sandbox.id;
@@ -88,6 +113,13 @@ async function createSandbox(hood: Hood, useSnapshot: boolean) {
     }
   }
 }
+
+/** Sandbox machine-time cost so far (works after a stop too). */
+const sandboxDollars = (sandboxId: string) =>
+  boat
+    .usage({ sandboxId })
+    .then((u) => u.dollars)
+    .catch(() => 0);
 
 async function researchOne(hood: Hood, useSnapshot: boolean) {
   const t0 = Date.now();
@@ -110,12 +142,13 @@ async function researchOne(hood: Hood, useSnapshot: boolean) {
     if (!v.ok) throw new Error(`invalid brief: ${v.errors.join('; ')}`);
     writeFileSync(join(OUT, `${hood.id}.json`), JSON.stringify(v.brief, null, 2));
 
-    const usage = await boat.usage({ sandboxId });
-    log(hood.id, `✓ ${v.brief.sources.length} sources · trend ${v.brief.safetyTrend.direction} · ${Math.round((Date.now() - t0) / 1000)}s · $${usage.dollars.toFixed(4)} sandbox`);
-    return { id: hood.id, ok: true as const, dollars: usage.dollars };
+    const dollars = await sandboxDollars(sandboxId);
+    log(hood.id, `✓ ${v.brief.sources.length} sources · trend ${v.brief.safetyTrend.direction} · ${Math.round((Date.now() - t0) / 1000)}s · $${dollars.toFixed(4)} sandbox`);
+    return { id: hood.id, ok: true as const, dollars };
   } catch (e: any) {
-    log(hood.id, `✗ ${e?.message ?? e}`);
-    return { id: hood.id, ok: false as const, error: String(e?.message ?? e) };
+    const dollars = await sandboxDollars(sandboxId);
+    log(hood.id, `✗ ${e?.message ?? e} · $${dollars.toFixed(4)} sandbox`);
+    return { id: hood.id, ok: false as const, error: String(e?.message ?? e), dollars };
   } finally {
     await boat.deleteSandbox({ sandboxId, xAsciiConfirmDelete: sandboxId }).catch(() => {});
   }
@@ -154,6 +187,7 @@ async function run(args: string[]) {
   if (!hoods.length) throw new Error(`Pick neighborhoods (${HOODS.slice(0, 3).map((h) => h.id).join(', ')}, …) or --all`);
   mkdirSync(OUT, { recursive: true });
   const useSnapshot = !args.includes('--no-snapshot');
+  KEYS_FROM_ENV = args.includes('--keys-from-env');
 
   const queue = [...hoods];
   const results: Awaited<ReturnType<typeof researchOne>>[] = [];
@@ -169,7 +203,7 @@ async function run(args: string[]) {
   await Promise.all(Array.from({ length: Math.min(concurrency, hoods.length) }, worker));
 
   const ok = results.filter((r) => r.ok);
-  const dollars = ok.reduce((s, r) => s + (r.ok ? r.dollars : 0), 0);
+  const dollars = results.reduce((s, r) => s + r.dollars, 0);
   console.log(`\n${ok.length}/${results.length} briefs in ${OUT} · sandbox time $${dollars.toFixed(4)}`);
   for (const r of results) if (!r.ok) console.log(`  failed ${r.id}: ${r.error}`);
   process.exitCode = ok.length === results.length ? 0 : 1;
@@ -180,4 +214,4 @@ if (!process.env.BOAT_API_KEY) throw new Error('Set BOAT_API_KEY (boat_…)');
 if (cmd === 'credentials') await credentials();
 else if (cmd === 'prepare') await prepare();
 else if (cmd === 'run') await run(rest);
-else console.log('usage: orchestrator.ts credentials | prepare | run <hood-id…> [--all] [--concurrency N] [--no-snapshot]');
+else console.log('usage: orchestrator.ts credentials | prepare | run <hood-id…> [--all] [--concurrency N] [--no-snapshot] [--keys-from-env]');
