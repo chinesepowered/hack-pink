@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://poopeng.vercel.app"><b>🌐 Live app: poopeng.vercel.app</b></a> ·
   <a href="docs/media/poopeng_trailer.mp4">▶️ 25-second trailer</a> ·
-  <a href="docs/media/poopeng_demo.mp4">▶️ 2-minute demo</a> ·
+  <a href="https://www.youtube.com/watch?v=6k2tgmQsaag">▶️ 2-minute demo (YouTube)</a> ·
   <a href="#run-it">Run it</a>
 </p>
 
