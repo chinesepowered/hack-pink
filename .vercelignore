@@ -1,0 +1,4 @@
+# Vercel builds only server/ (project Root Directory). Skip uploading the rest.
+app
+media
+docs
