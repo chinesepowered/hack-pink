@@ -163,7 +163,7 @@ flowchart LR
 ```bash
 # API (http://localhost:8787 — also serves the web build)
 cd server && cp .env.example .env    # TiDB, context.dev, TrustedRouter keys
-npm install && npm run dev
+pnpm install && pnpm dev
 
 # App
 cd app && npm install
@@ -173,7 +173,7 @@ npx expo start                       # scan the QR code with Expo Go
 
 **Deploy:** import the repo in Vercel with **Root Directory = `server`** and the variables from [`server/.env.example`](server/.env.example) (`LLM_PROVIDER=trustedrouter`, `LLM_MODEL=qwen/qwen4-max`). Point the app's `EXPO_PUBLIC_API_URL` at the deployment, and rebuild the bundled web app with `npm run export:web` in `app/`.
 
-Scripts: `npm run build:shapes` (map data) · `npm run build:snapshot` (offline stats) · `npx tsx scripts/warm.ts` (pre-fetch all neighborhoods) · `media/scripts/*` (trailer and demo pipeline).
+Scripts (in `server/`): `pnpm build:shapes` (map data) · `pnpm build:snapshot` (offline stats) · `pnpm tsx scripts/warm.ts` (pre-fetch all neighborhoods) · `media/scripts/*` (trailer and demo pipeline).
 
 ---
 
