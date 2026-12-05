@@ -53,7 +53,7 @@ Everyone moving to San Francisco asks the same thing: **which blocks are actuall
 | 🔒 **[TrustedRouter](https://trustedrouter.com)** | Every AI call: neighborhood takes, private tip cleaning and screening, the vibe match | `qwen/qwen4-max` · attested gateway · `provider.min_privacy: "no_store"` (fails closed) · **Decide API** · live attestation verification (`/attestation` + Google signature + published release digests) · per-answer privacy receipts |
 | 🌐 **[context.dev](https://context.dev)** | The "receipts" layer for all 41 neighborhoods, plus the food and nightlife signals in the vibe match | **Reddit search parser** · **Google Maps parser** · **News search** · concurrency-aware client with `Retry-After` |
 | 🎬 **[Runware](https://runware.ai)** | The 25-second trailer | **Wan 3.0** (`alibaba:wan@3.0`) text-to-video and reference-image video, 1080p, native audio |
-| 🚤 **[boat.dev](https://boat.dev)** | A research sub-agent that writes a cited brief for each neighborhood (standalone, kept out of the live app) | TypeScript SDK: one sandbox per neighborhood created with files + env, `runCommand`, `readText`, `usage`, delete · saved-snapshot template · **custom APIs + AI credentials proxy** so keys never enter sandboxes |
+| 🚤 **[boat.dev](https://boat.dev)** | A research sub-agent that writes a cited brief for each neighborhood | TypeScript SDK: one sandbox per neighborhood created with files + env, `runCommand`, `readText`, `usage`, delete · saved-snapshot template · **custom APIs + AI credentials proxy** so keys never enter sandboxes |
 
 Also built with: Expo SDK 58 · Vercel Functions · TiDB Cloud Serverless · DataSF open data · ElevenLabs (demo narration).
 
@@ -110,7 +110,7 @@ Code: [`server/lib/contextdev.ts`](server/lib/contextdev.ts) · [`server/lib/fea
 
 Code: [`media/scripts/wan.mjs`](media/scripts/wan.mjs) · [`media/scripts/trailer.sh`](media/scripts/trailer.sh)
 
-## 🚤 boat.dev: a research sub-agent (standalone)
+## 🚤 boat.dev: a research sub-agent
 
 Our API answers in seconds; some questions need minutes. *Is this neighborhood getting safer? What's changing next year? What do locals wish they'd known?* For those, [`research/`](research/) runs **one boat.dev sandbox per neighborhood**, each with an LLM agent that digs through official data and the live web and writes a **cited research brief**.
 
@@ -119,7 +119,6 @@ Our API answers in seconds; some questions need minutes. *Is this neighborhood g
 - **Keys stay out of sandboxes:** the TrustedRouter and context.dev keys are boat **custom APIs** behind boat's **AI credentials proxy**; a sandbox only sees placeholders and proxy base URLs.
 - **Privacy boundary:** the agent only handles public data (a neighborhood name and public pages). User text from the app never goes through it.
 - **Ran for real on boat.dev:** a small sandbox researched the Mission in 93 seconds for **$0.0004** of machine time and returned a brief with 11 verified sources ([`mission.boat.json`](research/examples/mission.boat.json)): the $12.25M BART-plaza safety plan, the 152-unit 321 Florida project, and 90-day DataSF changes. That run used test mode with a stand-in model (shown in its receipt); production runs use qwen4-max on TrustedRouter.
-- **Status:** kept standalone on purpose so it can't affect the live product (no app or API changes, no database writes). Details in [`research/README.md`](research/README.md).
 
 ---
 
