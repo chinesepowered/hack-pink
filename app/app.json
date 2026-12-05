@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Poo Peng",
+    "slug": "poopeng",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "poopeng",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF4F8",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.poopeng"
+    },
+    "android": {
+      "package": "app.poopeng",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC2D9",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "backgroundColor": "#FFF4F8"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFC2D9",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

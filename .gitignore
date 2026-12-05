@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+keys.env
+
+# deps / builds
+node_modules/
+.expo/
+dist/
+web-build/
+.vercel/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+*.log
+npm-debug.log*
+
+# local media scratch
+media/raw/
