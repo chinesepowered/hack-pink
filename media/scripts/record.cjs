@@ -145,6 +145,106 @@ const SEGMENTS = {
       await wait(p, 5000);
     };
   },
+  // ---------- pitch cut (shorter, faster segments) ----------
+  async p2_solution(p) {
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.getByText('SF neighborhood vibe check').waitFor({ timeout: 120000 });
+    return async () => {
+      await wait(p, 3200);
+      await p.getByText('Poop Factor').first().click();
+      await wait(p, 3600);
+      await p.getByText('For me').first().click();
+      await wait(p, 3200);
+    };
+  },
+  async p3_crime(p) {
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.getByText('SF neighborhood vibe check').waitFor({ timeout: 120000 });
+    return async () => {
+      await p.getByText('Poop Factor').first().click();
+      await wait(p, 250);
+      await p.getByText('Crime').first().click();
+      await wait(p, 3800);
+      await tapHood(p, 'mission');
+      await wait(p, 3600);
+      await smoothScroll(p, 300, 18, 40);
+      await wait(p, 2500);
+    };
+  },
+  async p4_poop(p) {
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.getByText('SF neighborhood vibe check').waitFor({ timeout: 120000 });
+    await p.getByText('Poop Factor').first().click();
+    await wait(p, 1500);
+    return async () => {
+      await wait(p, 1500);
+      await tapHood(p, 'tenderloin');
+      await wait(p, 2200);
+      await p.getByText('Rate it').first().click();
+      await wait(p, 1300);
+      await p.getByText('Watch your step', { exact: true }).last().click();
+      await wait(p, 500);
+      await p.getByText('Poop on the sidewalk').first().click();
+      await wait(p, 300);
+      const box = p.getByPlaceholder(/What should someone moving here know/);
+      await box.scrollIntoViewIfNeeded();
+      await box.click();
+      await p.keyboard.type('Kevin at 455 Eddy St says lock your car after 10pm.', { delay: 20 });
+      await wait(p, 300);
+      await p.getByText('Post anonymously').first().click();
+      await p.getByText(/Posted anonymously|Held for a quick check/).first().waitFor({ timeout: 30000 });
+      await wait(p, 3000);
+    };
+  },
+  async p5_receipts(p) {
+    await p.goto(`${BASE}/hood/mission`, { waitUntil: 'domcontentloaded' });
+    await p.getByText('Poo Peng’s take').waitFor({ timeout: 120000 });
+    await wait(p, 1500);
+    return async () => {
+      await wait(p, 600);
+      await smoothScroll(p, 900, 22, 35);
+      await wait(p, 1700);
+      await smoothScroll(p, 640, 20, 35);
+      await wait(p, 2200);
+      await smoothScroll(p, 640, 20, 35);
+      await wait(p, 1800);
+      await smoothScroll(p, 650, 20, 35);
+      await wait(p, 1200);
+    };
+  },
+  async p6_match(p) {
+    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.getByText('SF neighborhood vibe check').waitFor({ timeout: 120000 });
+    return async () => {
+      await p.getByText('For me').first().click();
+      await wait(p, 450);
+      await p.getByText('Start →').first().click();
+      await wait(p, 900);
+      for (const c of ['Safe walking at night', 'Food scene', 'Easy transit']) {
+        await p.getByText(c).first().click();
+        await wait(p, 220);
+      }
+      await p.getByText('I walk home late').first().click();
+      await wait(p, 250);
+      await p.getByText('Find my match').first().click();
+      await p.getByText('Your top matches').first().waitFor({ timeout: 60000 });
+      await wait(p, 600);
+      await smoothScroll(p, 430, 16, 30);
+      await wait(p, 2500);
+    };
+  },
+  async p7_private(p) {
+    await p.goto(`${BASE}/trust`, { waitUntil: 'domcontentloaded' });
+    await p.getByText('Live gateway check').waitFor({ timeout: 120000 });
+    await p.getByText('Secure boot on').waitFor({ timeout: 30000 });
+    return async () => {
+      await wait(p, 2600);
+      await smoothScroll(p, 210, 20, 50);
+      await wait(p, 3200);
+      await p.getByText('Check again').first().click();
+      await wait(p, 4000);
+    };
+  },
 };
 
 (async () => {

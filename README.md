@@ -1,87 +1,180 @@
-<p align="center"><img src="docs/icon.png" width="120" alt="Poo Peng the pink pygmy hippo"></p>
+<p align="center"><img src="docs/icon.png" width="140" alt="Poo Peng, an original pink pygmy hippo"></p>
 
-# Poo Peng 🦛💩
-
-**Know the vibe before you move.** Poo Peng is a pink, very round pygmy hippo who sizes up every San Francisco neighborhood for people moving here: official crime stats, a **Poop Factor** built from real 311 reports plus neighbor ratings, what locals say, and a private AI vibe match.
+<h1 align="center">Poo Peng 🦛💩</h1>
+<p align="center"><b>Know the vibe before you move.</b><br/>An honest, private, very pink vibe check for every San Francisco neighborhood.</p>
 
 <p align="center">
-  <img src="docs/home-crime.png" width="200" alt="Crime map">
-  <img src="docs/home-poop.png" width="200" alt="Poop Factor map">
-  <img src="docs/hood-mission.png" width="200" alt="Mission receipts">
-  <img src="docs/verified-private.png" width="200" alt="Verified private">
+  <a href="docs/media/poopeng_trailer.mp4"><img src="docs/media/trailer-poster.jpg" width="720" alt="Watch the Poo Peng trailer"></a>
 </p>
 
-## What it does
+<p align="center">
+  <a href="docs/media/poopeng_trailer.mp4">▶️ 25-second trailer</a> ·
+  <a href="docs/media/poopeng_demo.mp4">▶️ 2-minute demo</a> ·
+  <a href="#run-it">Run it</a>
+</p>
+
+<p align="center">
+  <img src="docs/home-crime.png" width="190" alt="Crime map">
+  <img src="docs/home-poop.png" width="190" alt="Poop Factor map">
+  <img src="docs/hood-mission.png" width="190" alt="Mission receipts">
+  <img src="docs/vibe-match.png" width="190" alt="Private vibe match">
+  <img src="docs/verified-private.png" width="190" alt="Verified private">
+</p>
+
+**Poo Peng** is a pink pygmy-hippo sidekick that tells people moving to San Francisco what every neighborhood is really like. It turns official SFPD crime reports and SF 311 human-waste and needle reports into an honest, per-resident score for all 41 neighborhoods, then backs every score with live receipts: what locals say on Reddit, the best spots on Google Maps, and fresh local news. A private AI vibe match ranks neighborhoods for how *you* live. Because people tell it where they'll sleep at night, every AI call runs through TrustedRouter's hardware-attested gateway, which the app verifies live.
+
+---
+
+## The problem
+
+Everyone moving to San Francisco asks the same thing: **which blocks are actually safe?** It's a 12-month-lease decision made from a distance, and today the answers are:
+
+- 🗺️ **Buried.** Crime data sits in city dashboards; sidewalk conditions sit in a separate 311 portal. Nobody turns either into "should I live here?"
+- 🧵 **Scattered.** The real talk is in years-old Reddit threads and friends-of-friends.
+- 🚫 **Untrustworthy.** Earlier "sketchy area" apps such as SketchFactor and GhettoTracker were accused of profiling people instead of reporting facts, and shut down.
+- 🔓 **Not private.** "Woman moving alone, works in SoMa, walks home from 16th St BART at midnight" is exactly what you'd tell an AI, and exactly what you'd never want leaked.
+
+## Our solution
 
 | | |
 |---|---|
-| 🚨 **Crime map** | All 41 official SF neighborhoods, colored by SFPD incident reports from the last 90 days. Scores compare each neighborhood with the city median **per resident and per km²**, so big neighborhoods aren't punished for being big. Violent, property, drugs, disorder, car break-ins, night share, and the trend vs last year. |
-| 💩 **Poop Factor** | Every *human waste* and *needle* report from SF 311, plus anonymous neighbor ratings ("would you recommend it, sketch- and poop-wise?"). The Tenderloin is ~27× the city median. |
-| 🧾 **Receipts** | Every score links to its evidence: the official numbers, live Reddit threads, top Google Maps spots inside the neighborhood's real boundary, and recent news, with an AI take that cites the numbers. |
-| 💖 **Vibe match** | Tell Poo Peng how you live (safe walks home at night, food, nightlife, where you work…). A deterministic score from the official data ranks every neighborhood; the AI picks and explains your top 3. Nothing you type is stored on our server. |
-| 🛡️ **Verified private** | The app re-checks the AI gateway's hardware attestation live and shows every check. |
+| 🚨 **Crime, from official data** | 90 days of SFPD incident reports for all 41 neighborhoods, compared with the city median **per resident and per km²** so big neighborhoods aren't punished for being big. Violent vs property vs drugs, car break-ins, night share, trend vs last year. |
+| 💩 **The Poop Factor** | Funny name, serious data: every *human waste* and *needle* report from SF 311 (13,734 and 714 in 90 days), plus anonymous neighbor ratings. The Tenderloin runs about 27× the city median. |
+| 🧾 **Receipts everywhere** | Every score links to evidence, pulled live with **context.dev**: Reddit threads, top-rated spots *inside the real boundary*, and local news, plus an AI take that cites the numbers. |
+| 💖 **Private vibe match** | Pick what matters (safe walks home, food, transit, near work…). A deterministic score from official data ranks every neighborhood; the AI explains your top 3. Your answers are never written to our database. |
+| 🛡️ **Verified private AI** | All AI runs on **TrustedRouter** (`qwen/qwen4-max`) with a fail-closed no-store floor, and the app re-checks the gateway's hardware attestation live. |
+| ⚖️ **Fair by design** | Rate *what happens*, not who lives there. Tips are scrubbed of names, addresses and plates, and screened for profiling before saving. Encampment reports are deliberately not scored. |
 
-## Why private inference? (TrustedRouter)
+## Sponsors at a glance
 
-In a safety app, the prompts are the dangerous part. People tell Poo Peng *where they'll sleep at night* ("woman moving alone, I walk home from 16th St BART at midnight"), and neighbors report *what they saw on their own block*. If that text leaks, the app creates the danger it's meant to prevent.
+| Sponsor | What it powers in Poo Peng | Features we used |
+|---|---|---|
+| 🔒 **[TrustedRouter](https://trustedrouter.com)** | Every AI call: neighborhood takes, private tip cleaning and screening, the vibe match | `qwen/qwen4-max` · attested gateway · `provider.min_privacy: "no_store"` (fails closed) · **Decide API** · live attestation verification (`/attestation` + Google signature + published release digests) · per-answer privacy receipts |
+| 🌐 **[context.dev](https://context.dev)** | The "receipts" layer for all 41 neighborhoods, plus the food and nightlife signals in the vibe match | **Reddit search parser** · **Google Maps parser** · **News search** · concurrency-aware client with `Retry-After` |
+| 🎬 **[Runware](https://runware.ai)** | The 25-second trailer | **Wan 3.0** (`alibaba:wan@3.0`) text-to-video and reference-image video, 1080p, native audio |
 
-- **Proof, not promises.** All AI calls go through [TrustedRouter](https://trustedrouter.com)'s attested gateway. `GET /api/trust` verifies it live: a fresh nonce, the JWT signature from Google Confidential Computing, our TLS certificate fingerprint bound inside the token (the encrypted connection ends inside the enclave), Intel TDX + Confidential Space, debugging disabled since boot, secure boot, and the running image digest matched against TrustedRouter's published, accepted release digests.
-- **Fails closed.** Every request carries `provider.min_privacy: "no_store"`; if no no-store route is available, the call fails instead of downgrading.
-- **Typed decisions.** Review screening and the vibe-match pick use TrustedRouter's Decide API (verified probabilities), on the same private route.
-- **Public vs private stays separate.** Web lookups only ever use public neighborhood names, never user text.
-- **Minimize anyway.** Raw tips are scrubbed (regex for addresses, units, plates, phones, emails; then the model for names) before anything is stored. Notes that profile people are held. Ask Poo Peng input is never written to storage. No accounts, no GPS.
-- **Honest limit.** `qwen/qwen4-max`'s best route is *No-store*, not confidential compute: the gateway is verified, but the model host still processes text in memory. The in-app receipts say exactly which route served each answer.
+Also built with: Expo SDK 58 · Vercel Functions · TiDB Cloud Serverless · DataSF open data · ElevenLabs (demo narration).
 
-## Live web data (context.dev)
+---
 
-[context.dev](https://context.dev) powers the "what locals say / what's good here / what's happening" layer:
+## 🔒 TrustedRouter: private AI you can verify
 
-- **Reddit search parser** — r/AskSF and r/sanfrancisco threads about each neighborhood (ranked for relevance: mentions + "live / moving / safe").
-- **Google Maps parser** — top-rated restaurants, bars and cafés, **filtered to the neighborhood's actual polygon** with point-in-polygon tests. Also feeds the vibe match's food and nightlife scores.
-- **News search** — recent safety-related coverage, deduplicated and limited to the last year.
-- Results are cached in TiDB; requests go through a 2-at-a-time limiter with `Retry-After`-aware retries (free-plan concurrency).
+**Why private inference? In a safety app, the prompts are the dangerous part.** People tell Poo Peng where they'll sleep at night, and neighbors report what they saw on their own block. If those prompts leak, the app creates the danger it's meant to prevent.
 
-## Data & method
+**What goes through TrustedRouter**
 
-- **Crime:** SFPD Incident Reports 2018–present ([DataSF wg3w-h783](https://data.sfgov.org/d/wg3w-h783)), initial reports only, distinct incidents. Weighted index: violent ×3, property ×1, drugs ×1, disorder ×0.5.
-- **Poop Factor:** SF 311 Cases ([DataSF vw6y-z8j6](https://data.sfgov.org/d/vw6y-z8j6)), Street & Sidewalk Cleaning → `human_waste_or_urine` + 2 × `needles_less_than_20`. Encampment reports are deliberately **not** scored.
-- **Normalization:** ratio = √(per-km² ratio × per-resident ratio) vs the city median (population floor 5,000 so parks don't explode). Grades: A < 0.45×, B < 0.85×, C < 1.6×, D < 3.2×, F ≥ 3.2×.
-- **Shapes & population:** DataSF Analysis Neighborhoods (j2bu-swwd) and ACS estimates published by SFDPH (tpyr-dvnc).
-- Caveats shown in-app: drug-offense counts also reflect where police focus enforcement; car break-ins are under-reported.
+| Feature | What the AI sees | What we store |
+|---|---|---|
+| Ask Poo Peng (vibe match) | Your priorities, where you work, free-text notes | **Nothing.** Results live only on your phone |
+| Rating tips | The tip after a deterministic first scrub (addresses, units, plates, phones, emails) | Only the cleaned tip, neighborhood, 1–5 score and a salted device hash |
+| Poo Peng's take | Public stats and public Reddit/Maps headlines | The generated take (public content) |
+
+**How we use it**
+- **One OpenAI-compatible base URL** (`https://api.trustedrouter.com/v1`), model `qwen/qwen4-max`, thinking off for snappy answers.
+- **Fails closed:** every request carries `provider.min_privacy: "no_store"`. If no no-store route is available, the call fails instead of quietly downgrading to a provider that logs.
+- **Decide API for typed decisions:** tip screening asks two boolean questions (*does it profile people?*, *is it spam?*) and acts on the returned probabilities. The vibe match asks a `choice` question over a data-ranked shortlist. No parsing prose.
+- **Receipts in the UI:** every AI answer shows which route served it (model, gateway, privacy floor, stored or not).
+
+**Don't trust us. Check.** `GET /api/trust` (the in-app *Verified private* screen) verifies the gateway live on every visit:
+1. A fresh random nonce is sent to `api.trustedrouter.com/attestation`, and our nonce comes back inside the signed token.
+2. The JWT signature checks out against Google Confidential Computing's published keys (issuer, audience, expiry).
+3. **Our own TLS certificate fingerprint is bound inside the token**, so the encrypted connection we're using ends inside the enclave.
+4. Hardware claims: Intel TDX on Confidential Space, debugging disabled since boot, secure boot on.
+5. The running container's image digest matches TrustedRouter's **published, open-source release** (`gcp-release.json`).
+
+**Why not OpenRouter or calling a provider directly?** Those give you a privacy *policy*. TrustedRouter gives you a *hash you can check*, a floor that fails closed, and chat plus decisions on one key.
+
+**Honest limits.** `qwen4-max`'s best route is *No-store*, not confidential compute: the gateway is attested, but the model host still processes text in memory. So we minimize anyway: regex scrubbing before any model call, no accounts, no GPS, and web search never sees user text.
+
+Code: [`server/lib/llm.ts`](server/lib/llm.ts) · [`server/lib/trust.ts`](server/lib/trust.ts) · [`server/lib/features.ts`](server/lib/features.ts)
+
+## 🌐 context.dev: live receipts for every neighborhood
+
+Official numbers say *how much*; context.dev tells you *what it's like*.
+
+- **Reddit search parser:** searches r/AskSF and r/sanfrancisco using the names locals actually use ("Bayview", "West Portal", "FiDi"), then ranks threads that mention the neighborhood or living, moving and safety ("Moving to SF, should we live in the Mission?").
+- **Google Maps parser:** top-rated restaurants, bars and cafés, **filtered to each neighborhood's official polygon** with point-in-polygon tests, so "Good stuff here" really is *here* (La Taqueria and Tartine for the Mission). The same data feeds the vibe match's **food** and **nightlife** scores.
+- **News search:** newest local safety coverage, deduplicated and capped at 12 months, such as the city's new $12M safety plan near the Mission.
+- **Built for real limits:** a 2-at-a-time request queue with `Retry-After`-aware retries for the free plan, no caching of partial failures, 12–24h caching in TiDB, and all 41 neighborhoods pre-warmed for about 4 credits each.
+
+Code: [`server/lib/contextdev.ts`](server/lib/contextdev.ts) · [`server/lib/features.ts`](server/lib/features.ts)
+
+## 🎬 Runware: the trailer, made entirely with Wan 3.0
+
+- **Five shots, one model:** every frame of the [trailer](docs/media/poopeng_trailer.mp4) is `alibaba:wan@3.0` at 1920×1080 with **native audio** (cable-car bells, a big comedic sniff, happy taco crunching).
+- **One consistent character:** shot 1 is text-to-video; a frame of the hippo from it becomes the **reference image** for shots 2–5, so the same pink hippo arrives in SF, sniffs a sketchy sidewalk, studies a holographic map, eats a taco in the Mission and winks at the Golden Gate.
+- **Pipeline:** async `videoInference` + `getResponse` polling; ffmpeg crossfades, captions and an end card. About $1 per 5-second shot.
+
+Code: [`media/scripts/wan.mjs`](media/scripts/wan.mjs) · [`media/scripts/trailer.sh`](media/scripts/trailer.sh)
+
+---
 
 ## Architecture
 
-```
-Expo app (SDK 58, expo-router, react-native-svg map, Reanimated, Gesture Handler v3)
-   │  EXPO_PUBLIC_API_URL
-   ▼
-Vercel functions (server/api/*.ts)
-   ├─ /api/city   DataSF (live) → scores, + community ratings       ─┐
-   ├─ /api/hood   context.dev Reddit / Google Maps / News + AI take   │ TiDB Serverless (HTTPS driver):
-   ├─ /api/rate   scrub → TrustedRouter screen → anonymous upsert     │   cache, ratings
-   ├─ /api/ask    deterministic fit + TrustedRouter Decide + explain ─┘
-   └─ /api/trust  TrustedRouter attestation verification
+```mermaid
+flowchart LR
+  subgraph APP["📱 Expo app — iOS · Android · web"]
+    M["Pink SVG map<br/>Crime · Poop · For me"]
+    H["Neighborhood receipts"]
+    R["Anonymous 💩 rating"]
+    A["Private vibe match"]
+    V["Verified private"]
+  end
+
+  subgraph API["▲ Vercel Functions"]
+    C["/api/city"]
+    HD["/api/hood"]
+    RT["/api/rate"]
+    AK["/api/ask"]
+    T["/api/trust"]
+  end
+
+  DS[("DataSF<br/>SFPD incidents · 311 cases")]
+  CD["🌐 context.dev<br/>Reddit · Google Maps · News"]
+  TR["🔒 TrustedRouter<br/>qwen4-max · no-store floor<br/>chat + Decide API"]
+  GC["Google Confidential Computing<br/>attestation keys + TR releases"]
+  DB[("TiDB Serverless<br/>cache · anonymous ratings")]
+
+  M --> C --> DS
+  H --> HD --> CD
+  HD --> TR
+  R --> RT --> TR
+  A --> AK --> TR
+  V --> T --> GC
+  C --> DB
+  HD --> DB
+  RT --> DB
 ```
 
-The LLM layer is provider-agnostic: `LLM_PROVIDER=trustedrouter` (qwen/qwen4-max, privacy floor, Decide API) or `wandb` during development (decisions emulated, receipts say "dev mode").
+- **App:** Expo SDK 58 + expo-router; the map is hand-built from DataSF's official neighborhood polygons with `react-native-svg`, Reanimated and Gesture Handler v3 (pinch, pan and tap with exact point-in-polygon hit testing). A bundled data snapshot keeps it usable offline.
+- **API:** Vercel Functions in TypeScript. The same deployment also serves the web build (`server/public`), so one link works on any phone.
+- **Storage:** TiDB Cloud Serverless over its HTTPS driver: `cache` (city stats, context.dev lookups, AI takes) and `ratings` (anonymous, one per device per neighborhood).
+
+## Data & method
+
+- **Crime:** SFPD Incident Reports ([DataSF wg3w-h783](https://data.sfgov.org/d/wg3w-h783)), initial reports only, distinct incidents, last 90 days. Weighted index: violent ×3, property ×1, drugs ×1, disorder ×0.5.
+- **Poop Factor:** SF 311 Cases ([DataSF vw6y-z8j6](https://data.sfgov.org/d/vw6y-z8j6)), Street & Sidewalk Cleaning → `human_waste_or_urine` + 2 × `needles_less_than_20`, blended with neighbor ratings once a neighborhood has 3+.
+- **Normalization:** ratio = √(per-km² ratio × per-resident ratio) vs the city median, with a population floor of 5,000 so parks don't explode. Grades: A < 0.45×, B < 0.85×, C < 1.6×, D < 3.2×, F ≥ 3.2×.
+- **Shapes & population:** DataSF Analysis Neighborhoods (j2bu-swwd) and ACS estimates published by SFDPH (tpyr-dvnc).
+- **Caveats shown in the app:** drug-offense counts also reflect where police focus enforcement; car break-ins are under-reported.
 
 ## Run it
 
 ```bash
-# API
-cd server && cp .env.example .env   # fill in keys
-npm install && npm run dev          # http://localhost:8787
+# API (http://localhost:8787 — also serves the web build)
+cd server && cp .env.example .env    # TiDB, context.dev, TrustedRouter keys
+pnpm install && pnpm dev
 
 # App
 cd app && npm install
 echo "EXPO_PUBLIC_API_URL=http://localhost:8787" > .env.local
-npx expo start                      # scan the QR code with Expo Go
+npx expo start                       # scan the QR code with Expo Go
 ```
 
-Deploy the API: import the repo in Vercel with **Root Directory = `server`**, add the variables from `server/.env.example`, then set the app's `EXPO_PUBLIC_API_URL` to the deployment URL.
+**Deploy:** import the repo in Vercel with **Root Directory = `server`** and the variables from [`server/.env.example`](server/.env.example) (`LLM_PROVIDER=trustedrouter`, `LLM_MODEL=qwen/qwen4-max`). Point the app's `EXPO_PUBLIC_API_URL` at the deployment, and rebuild the bundled web app with `npm run export:web` in `app/`.
 
-Useful scripts: `npm run build:shapes` (map data), `npm run build:snapshot` (offline stats bundled in the app), `npx tsx scripts/warm.ts` (pre-fetch all neighborhoods).
+Scripts (in `server/`): `pnpm build:shapes` (map data) · `pnpm build:snapshot` (offline stats) · `pnpm tsx scripts/warm.ts` (pre-fetch all neighborhoods) · `media/scripts/*` (trailer and demo pipeline).
 
-## Credits
+---
 
-Built for a hackathon with TrustedRouter, context.dev and TiDB. Trailer video generated with Runware **Wan 3.0**; demo narration by ElevenLabs. Poo Peng is an original character.
+<p align="center">Poo Peng is an original character. Data: DataSF (SFPD, SF 311, ACS). Made with 💖 in San Francisco.</p>

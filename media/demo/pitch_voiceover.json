@@ -1,0 +1,11 @@
+[
+  {"id": "p1_problem", "text": "Hi, I'm Poo Peng! Moving to San Francisco? Everyone asks the same thing: which neighborhoods are actually safe? Today the answers are scattered across crime dashboards, old Reddit threads and rumors. And apps that tried to rate sketchy areas were accused of profiling people."},
+  {"id": "p2_solution", "text": "So I built a vibe check you can trust, for all forty-one neighborhoods: official crime stats, a Poop Factor from real three-one-one reports, live local intel, and a private A.I. sidekick."},
+  {"id": "p3_crime", "text": "Every neighborhood is colored by S.F.P.D. incident reports from the last ninety days, per resident and per square kilometer. Tap the Mission: grade F, about five times the city median."},
+  {"id": "p4_poop", "text": "Now, the Poop Factor! Almost fourteen thousand human waste reports in ninety days. The Tenderloin? Twenty-seven times the median. Neighbors rate anonymously, and I privately strip names, addresses and plates before anything is saved."},
+  {"id": "p5_receipts", "text": "Every score shows its receipts: live Reddit threads, the best Google Maps spots inside the real boundary, and fresh local news, all pulled in by context dot dev."},
+  {"id": "p6_match", "text": "Tell me how you live: safe walks home at night, great food, a job in SoMa. I rank every neighborhood just for you, and your answers never touch our database."},
+  {"id": "p7_private", "text": "Why so private? Because people tell me where they'll sleep at night. So every A.I. call runs Qwen four Max through TrustedRouter's hardware-attested gateway, with a no-store floor that fails closed. And we verify that proof, live."},
+  {"id": "p8_sponsors", "text": "Powered by TrustedRouter for private A.I., context dot dev for live web data, and a trailer made entirely with Runware's Wan three point oh."},
+  {"id": "p9_close", "text": "Poo Peng. Know the vibe before you move!"}
+]
