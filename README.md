@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://poopeng.vercel.app"><b>🌐 Live app: poopeng.vercel.app</b></a> ·
   <a href="docs/media/poopeng_trailer.mp4">▶️ 25-second trailer</a> ·
   <a href="docs/media/poopeng_demo.mp4">▶️ 2-minute demo</a> ·
   <a href="#run-it">Run it</a>
@@ -52,6 +53,7 @@ Everyone moving to San Francisco asks the same thing: **which blocks are actuall
 | 🔒 **[TrustedRouter](https://trustedrouter.com)** | Every AI call: neighborhood takes, private tip cleaning and screening, the vibe match | `qwen/qwen4-max` · attested gateway · `provider.min_privacy: "no_store"` (fails closed) · **Decide API** · live attestation verification (`/attestation` + Google signature + published release digests) · per-answer privacy receipts |
 | 🌐 **[context.dev](https://context.dev)** | The "receipts" layer for all 41 neighborhoods, plus the food and nightlife signals in the vibe match | **Reddit search parser** · **Google Maps parser** · **News search** · concurrency-aware client with `Retry-After` |
 | 🎬 **[Runware](https://runware.ai)** | The 25-second trailer | **Wan 3.0** (`alibaba:wan@3.0`) text-to-video and reference-image video, 1080p, native audio |
+| 🚤 **[boat.dev](https://boat.dev)** | A research sub-agent that writes a cited brief for each neighborhood (standalone, kept out of the live app) | TypeScript SDK: one sandbox per neighborhood created with files + env, `runCommand`, `readText`, `usage`, delete · saved-snapshot template · **custom APIs + AI credentials proxy** so keys never enter sandboxes |
 
 Also built with: Expo SDK 58 · Vercel Functions · TiDB Cloud Serverless · DataSF open data · ElevenLabs (demo narration).
 
@@ -70,6 +72,7 @@ Also built with: Expo SDK 58 · Vercel Functions · TiDB Cloud Serverless · Dat
 | Poo Peng's take | Public stats and public Reddit/Maps headlines | The generated take (public content) |
 
 **How we use it**
+- **Live:** [poopeng.vercel.app](https://poopeng.vercel.app) runs every AI call on TrustedRouter.
 - **One OpenAI-compatible base URL** (`https://api.trustedrouter.com/v1`), model `qwen/qwen4-max`, thinking off for snappy answers.
 - **Fails closed:** every request carries `provider.min_privacy: "no_store"`. If no no-store route is available, the call fails instead of quietly downgrading to a provider that logs.
 - **Decide API for typed decisions:** tip screening asks two boolean questions (*does it profile people?*, *is it spam?*) and acts on the returned probabilities. The vibe match asks a `choice` question over a data-ranked shortlist. No parsing prose.
@@ -106,6 +109,16 @@ Code: [`server/lib/contextdev.ts`](server/lib/contextdev.ts) · [`server/lib/fea
 - **Pipeline:** async `videoInference` + `getResponse` polling; ffmpeg crossfades, captions and an end card. About $1 per 5-second shot.
 
 Code: [`media/scripts/wan.mjs`](media/scripts/wan.mjs) · [`media/scripts/trailer.sh`](media/scripts/trailer.sh)
+
+## 🚤 boat.dev: a research sub-agent (standalone)
+
+Our API answers in seconds; some questions need minutes. *Is this neighborhood getting safer? What's changing next year? What do locals wish they'd known?* For those, [`research/`](research/) runs **one boat.dev sandbox per neighborhood**, each with an LLM agent that digs through official data and the live web and writes a **cited research brief**.
+
+- **Sub-agent:** [`research/agent/agent.mjs`](research/agent/agent.mjs) is a dependency-free, tool-calling loop on **qwen4-max via TrustedRouter** (`min_privacy: "no_store"`). Its tools: DataSF stats (last 90 days vs the 90 before), context.dev search, page reading, Reddit and news, and `save_brief`. It may only cite URLs a tool actually returned; anything else is dropped.
+- **Orchestrator:** [`research/src/orchestrator.ts`](research/src/orchestrator.ts), written with `@boatdev/sdk`, creates a small sandbox per neighborhood (agent files and env passed into `create()`, a TTL safety stop, starts paced under plan limits, 429-safe idempotency keys). It streams logs with `runCommand`, collects `brief.json` with `readText`, validates it, records the sandbox cost and deletes the sandbox.
+- **Keys stay out of sandboxes:** the TrustedRouter and context.dev keys are boat **custom APIs** behind boat's **AI credentials proxy**; a sandbox only sees placeholders and proxy base URLs.
+- **Privacy boundary:** the agent only handles public data (a neighborhood name and public pages). User text from the app never goes through it.
+- **Status:** kept standalone on purpose so it can't affect the live product (no app or API changes, no database writes). The agent loop has been run locally ([sample brief for Glen Park](research/examples/glen-park.json)); the boat.dev orchestration typechecks against `@boatdev/sdk` 1.15 and is ready to run with a boat API key. Details in [`research/README.md`](research/README.md).
 
 ---
 
@@ -149,6 +162,7 @@ flowchart LR
 - **App:** Expo SDK 58 + expo-router; the map is hand-built from DataSF's official neighborhood polygons with `react-native-svg`, Reanimated and Gesture Handler v3 (pinch, pan and tap with exact point-in-polygon hit testing). A bundled data snapshot keeps it usable offline.
 - **API:** Vercel Functions in TypeScript. The same deployment also serves the web build (`server/public`), so one link works on any phone.
 - **Storage:** TiDB Cloud Serverless over its HTTPS driver: `cache` (city stats, context.dev lookups, AI takes) and `ratings` (anonymous, one per device per neighborhood).
+- **Outside the request path:** the boat.dev research sub-agent in [`research/`](research/) is a separate, standalone job; nothing in the diagram depends on it.
 
 ## Data & method
 
@@ -170,6 +184,8 @@ cd app && npm install
 echo "EXPO_PUBLIC_API_URL=http://localhost:8787" > .env.local
 npx expo start                       # scan the QR code with Expo Go
 ```
+
+**Live:** [poopeng.vercel.app](https://poopeng.vercel.app) (web app + API from one Vercel deployment).
 
 **Deploy:** import the repo in Vercel with **Root Directory = `server`** and the variables from [`server/.env.example`](server/.env.example) (`LLM_PROVIDER=trustedrouter`, `LLM_MODEL=qwen/qwen4-max`). Point the app's `EXPO_PUBLIC_API_URL` at the deployment, and rebuild the bundled web app with `npm run export:web` in `app/`.
 

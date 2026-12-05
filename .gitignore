@@ -24,3 +24,6 @@ media/*.mp4
 media/*.mp3
 media/*.wav
 media/*.png
+
+# research sub-agent output (standalone, not part of the app)
+research/out/

@@ -1,0 +1,24 @@
+{
+  "name": "poopeng-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Poo Peng research sub-agent: one boat.dev sandbox per neighborhood, qwen4-max via TrustedRouter, context.dev + DataSF tools.",
+  "scripts": {
+    "credentials": "tsx src/orchestrator.ts credentials",
+    "prepare-snapshot": "tsx src/orchestrator.ts prepare",
+    "research": "tsx src/orchestrator.ts run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@boatdev/sdk": "^1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

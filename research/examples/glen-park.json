@@ -1,0 +1,140 @@
+{
+  "hoodId": "glen-park",
+  "name": "Glen Park",
+  "generatedAt": "2026-12-05T02:46:39.812Z",
+  "summary": "Glen Park is a quiet, green, BART-anchored neighborhood that most residents describe as clean, safe, and family-friendly, with the canyon and trails as a big draw. Official crime data shows a modest improvement over the last two quarters, though car break-ins (including relay attacks) are a recurring local complaint. The main drag downtown still has several long-vacant storefronts, which locals say makes the commercial core feel sluggish compared with neighboring Bernal or Noe. New housing proposals and a few small business openings in 2026 suggest slow but real change.",
+  "safetyTrend": {
+    "direction": "improving",
+    "evidence": "DataSF: in the last 90 days Glen Park logged 9 larceny-theft, 7 motor-vehicle theft, 5 burglary, 5 assault incidents, versus 14 larceny, 5 motor-vehicle theft, 6 burglary, 8 assault in the prior 90 days \u2014 a clear drop in theft and assault. 311 reports also improved: human-waste reports fell from 21 to 17 and needle reports from 10 to 3. The one persistent issue is car break-ins: an SF Standard story (Aug 15, 2026) documented a series of 'polite' relay-attack car burglaries in the neighborhood, and a Reddit resident reported a garage door opener being used to break into their garage.",
+    "sources": [
+      "https://www.reddit.com/r/sanfrancisco/comments/1vpfcng/the_mysterious_case_of_glen_parks_most_polite/",
+      "https://sfstandard.com/2026-08-15/relay-attacks-car-break-ins-polite-thieves/"
+    ]
+  },
+  "whatsChanging": [
+    {
+      "item": "Eight four-story townhouses proposed for the gravel parking lot on Kern Street (51 Brompton) near BART \u2014 the first multi-unit housing proposal in Glen Park in over 20 years; feasibility study filed March 19, 2026, and it can be approved ministerially under SB 684 without public hearings.",
+      "date": "2026-04-12",
+      "source": "https://www.glenparkassociation.org/townhomes-proposed-for-kern-street/"
+    },
+    {
+      "item": "Fifteen buildings on and around Chenery were declared historically significant by the Historic Preservation Commission (Dec 2025\u2013Jan 2026), ratified by the Board of Supervisors \u2014 making 'the village' a legal category and constraining future demolition/redevelopment.",
+      "date": "2026-01",
+      "source": "https://jameskil.com/blog/whats-new-in-glen-park-village-this-summer"
+    },
+    {
+      "item": "New small businesses opened on Chenery: La Cigale, a 14-seat French restaurant at 679 Chenery (walk-ins only), and Goose & Co. Grooming, a boutique dog-grooming studio at 667 Chenery (opened May 15, 2026).",
+      "date": "2026-05-15",
+      "source": "https://jameskil.com/blog/whats-new-in-glen-park-village-this-summer"
+    },
+    {
+      "item": "A Muni service change and a native-plant garden path replacing a concrete cut were implemented in the village in 2026.",
+      "date": "2026-06",
+      "source": "https://jameskil.com/blog/whats-new-in-glen-park-village-this-summer"
+    },
+    {
+      "item": "CivicScout counted 134 building permits filed in Glen Park in the last 12 months, none high-impact \u2014 steady, low-intensity infill rather than towers.",
+      "date": "2026",
+      "source": "https://civicscout.co/san-francisco/glen-park/development"
+    }
+  ],
+  "livingTips": [
+    {
+      "tip": "Get a residential parking permit and expect enforcement: a resident reported that after two years of no enforcement, the city suddenly started ticketing cars without permits in March 2026, and they now have to move their car every few hours.",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1rydwz0/glen_park_parking_tickets/"
+    },
+    {
+      "tip": "Protect your car and garage from relay attacks: locals report weekend break-ins around 3\u20135am where thieves use the fob signal in your car to open garage doors, or simply try every unlocked door. One resident's garage was opened with their own car's garage door opener.",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1vpfcng/the_mysterious_case_of_glen_parks_most_polite/"
+    },
+    {
+      "tip": "If you have a dog, expect noise: a new resident complained of 3\u20134 dogs left outside within a 100-yard radius barking nonstop for extended periods \u2014 a bigger issue here than in comparable neighborhoods.",
+      "source": "https://www.reddit.com/r/sanfrancisco/comments/1tyzmnv/what_is_going_on_with_dogs_in_glen_park/"
+    },
+    {
+      "tip": "Know the commercial reality before you move: Le P'tit Laurent, Destination Bakery, and Glen Park Hardware have been vacant for years, and the Glen Park Station parklet is gone \u2014 there is essentially nowhere to sit outside after 3pm when Higher Grounds and Glen Park Cafe close.",
+      "source": "https://www.reddit.com/r/AskSF/comments/1w77vp5/why_does_glen_park_feel_like_its_declining_while/"
+    },
+    {
+      "tip": "Transit is the neighborhood's strength: BART plus multiple bus lines make it one of the most transit-accessible neighborhoods in the city; neighbors in Bernal say they often wish they'd moved to Glen Park for the transit alone.",
+      "source": "https://www.reddit.com/r/AskSF/comments/1w77vp5/why_does_glen_park_feel_like_its_declining_while/"
+    }
+  ],
+  "bestFor": [
+    "People who want BART access without living in the Mission or downtown",
+    "Families and dog owners who value the canyon, trails, and quiet residential streets",
+    "Renters and buyers who want a quieter, greener alternative to Bernal or Noe at a lower price point",
+    "People who don't need a vibrant restaurant scene on their block \u2014 the action is in the small Chenery 'village' spots"
+  ],
+  "watchOutFor": [
+    "Long-vacant storefronts on the main drag (Le P'tit Laurent, Destination Bakery, Glen Park Hardware) \u2014 the commercial core is still recovering",
+    "Car and garage break-ins, including relay attacks, are a recurring weekend problem",
+    "Residential parking permit enforcement is now active; no permit means tickets and moving your car",
+    "Limited outdoor seating and few late-night options once the cafes close at 3pm",
+    "Dog barking noise from dogs left outside for long stretches"
+  ],
+  "sources": [
+    {
+      "url": "https://www.reddit.com/r/AskSF/comments/1w77vp5/why_does_glen_park_feel_like_its_declining_while/",
+      "title": "Why does Glen Park feel like it's declining while similar neighborhoods are booming? (r/AskSF)",
+      "kind": "reddit",
+      "date": "2026-09-04"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1vpfcng/the_mysterious_case_of_glen_parks_most_polite/",
+      "title": "The mysterious case of Glen Park's most polite thieves (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2026-08-15"
+    },
+    {
+      "url": "https://sfstandard.com/2026-08-15/relay-attacks-car-break-ins-polite-thieves/",
+      "title": "The mysterious case of Glen Park's most polite thieves (SF Standard)",
+      "kind": "news",
+      "date": "2026-08-15"
+    },
+    {
+      "url": "https://www.glenparkassociation.org/townhomes-proposed-for-kern-street/",
+      "title": "Townhomes Proposed for Kern Street (Glen Park Association)",
+      "kind": "web",
+      "date": "2026-04-12"
+    },
+    {
+      "url": "https://jameskil.com/blog/whats-new-in-glen-park-village-this-summer",
+      "title": "What's New in Glen Park Village? Summer 2026 Guide",
+      "kind": "web",
+      "date": "2026-08-06"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1rydwz0/glen_park_parking_tickets/",
+      "title": "Glen Park parking tickets (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2026-03-19"
+    },
+    {
+      "url": "https://www.reddit.com/r/sanfrancisco/comments/1tyzmnv/what_is_going_on_with_dogs_in_glen_park/",
+      "title": "What is going on with dogs in Glen Park (r/sanfrancisco)",
+      "kind": "reddit",
+      "date": "2026-06-07"
+    },
+    {
+      "url": "https://civicscout.co/san-francisco/glen-park/development",
+      "title": "What's Being Built in Glen Park (2026) - CivicScout",
+      "kind": "web",
+      "date": "2026"
+    },
+    {
+      "url": "https://civicinformer.com/san-francisco/neighborhoods/glen-park",
+      "title": "Glen Park, San Francisco \u2014 Neighborhood Safety Profile (Civic Informer)",
+      "kind": "web",
+      "date": "2026-11-25"
+    }
+  ],
+  "receipt": {
+    "model": "Qwen/Qwen3.8-27B",
+    "gateway": "api.inference.wandb.ai (local test stand-in, not TrustedRouter)",
+    "minPrivacy": "n/a (stand-in host)",
+    "steps": 7,
+    "droppedUnseenUrls": 0,
+    "note": "Generated by agent/agent.mjs running locally (not in a boat sandbox) with W&B Qwen3.8-27B standing in for qwen4-max, to test the agent loop."
+  }
+}
