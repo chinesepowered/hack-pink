@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
-import { Animated as RNAnimated, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated as RNAnimated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Hippo } from '../components/Hippo';
 import { Legend, SFMap } from '../components/SFMap';
@@ -123,7 +123,7 @@ function Peek({ id }: { id: string }) {
   const a = useRef(new RNAnimated.Value(0)).current;
   useEffect(() => {
     a.setValue(0);
-    RNAnimated.spring(a, { toValue: 1, useNativeDriver: true, friction: 7, tension: 80 }).start();
+    RNAnimated.spring(a, { toValue: 1, useNativeDriver: Platform.OS !== 'web', friction: 7, tension: 80 }).start();
   }, [id, a]);
   if (!h) return null;
   const ps = poopScore(city, id) ?? h.poop.score;

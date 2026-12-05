@@ -74,6 +74,17 @@ export async function cached<T>(key: string, ttlSec: number, compute: () => Prom
   return v;
 }
 
+/** Read many cached values by key prefix in one query (no computing). */
+export async function peekPrefix<T>(prefix: string, suffix: string): Promise<Record<string, T>> {
+  try {
+    await migrate();
+    const rows = (await db().execute('SELECT k, v FROM cache WHERE k LIKE ?', [`${prefix}%${suffix}`])) as any[];
+    return Object.fromEntries(rows.map((r) => [String(r.k).slice(prefix.length, String(r.k).length - suffix.length), JSON.parse(r.v) as T]));
+  } catch {
+    return {};
+  }
+}
+
 export async function communityScores(): Promise<Record<string, { avg: number; n: number }>> {
   await migrate();
   const rows = (await db().execute('SELECT hood_id, AVG(score) AS avg, COUNT(*) AS n FROM ratings WHERE held = FALSE GROUP BY hood_id')) as any[];

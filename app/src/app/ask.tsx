@@ -58,7 +58,7 @@ export default function Ask() {
       const r = await api.ask({ about: about.trim(), priorities, workHood: WORK_ID[work] ?? null, lateNights: late, hasCar: car });
       await saveFit(r);
       tapFeedback('success');
-      store.set({ lens: 'fit', selected: r.top[0]?.id ?? null });
+      store.set({ lens: 'fit', selected: null });
       router.back();
     } catch (e: any) {
       setErr(e?.message === 'offline' ? 'Poo Peng is offline right now — the vibe match needs the backend.' : `Something went wrong: ${e?.message ?? e}`);

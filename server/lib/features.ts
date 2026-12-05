@@ -1,7 +1,7 @@
 /** The product logic behind the API routes. */
 import { createHash } from 'node:crypto';
 import { googleMaps, news, redditSearch, type NewsItem, type Place, type RedditPost } from './contextdev.js';
-import { cached, communityScores, hoodRatings, upsertRating } from './db.js';
+import { cached, communityScores, hoodRatings, peekPrefix, upsertRating } from './db.js';
 import { env, isTrustedRouter } from './env.js';
 import { AREAS, HOODS, hood, inHood, kmBetween, population, searchTerm } from './geo.js';
 import { chat, chatJson, decide, type Receipt } from './llm.js';
@@ -23,10 +23,24 @@ export async function cityStats(force = false): Promise<CityStats> {
 }
 
 /* ---------- context.dev lookups ---------- */
+/** What locals actually call these places on Reddit. */
+const REDDIT_TERM: Record<string, string> = {
+  'bayview-hunters-point': 'Bayview',
+  'west-of-twin-peaks': 'West Portal',
+  'oceanview-merced-ingleside': 'Ingleside',
+  'sunset-parkside': 'Sunset',
+  'financial-district-south-beach': 'FiDi',
+  'castro-upper-market': 'Castro',
+  'lone-mountain-usf': 'Lone Mountain',
+  'haight-ashbury': 'Haight',
+  'south-of-market': 'SoMa',
+  'visitacion-valley': 'Visitacion Valley',
+};
+
 export async function locals(id: string): Promise<RedditPost[]> {
-  return cached(`reddit:${id}:v3`, 24 * HOUR, async () => {
+  return cached(`reddit:${id}:v4`, 24 * HOUR, async () => {
     const m = hood(id)!;
-    const name = m.name.split('/')[0];
+    const name = REDDIT_TERM[id] ?? m.name.split('/')[0];
     const q = `"${name}"`;
     // Both searches must succeed, otherwise nothing is cached and the next request retries.
     const [a, b] = await Promise.all([redditSearch(`${q} live`, 'AskSF', 15), redditSearch(`${q} safe`, 'sanfrancisco', 15)]);
@@ -66,7 +80,7 @@ export async function headlines(id: string): Promise<NewsItem[]> {
 
 /* ---------- AI take ---------- */
 const VOICE = `You are Poo Peng, a cheerful, sassy little pink pygmy hippo who helps people moving to San Francisco size up neighborhoods.
-Rules: be concrete and use the numbers you are given. Describe what happens (incidents, poop reports, car break-ins), never judge groups of people by race, ethnicity, religion, income or housing status. No made-up facts. Plain text, no markdown, no emojis except at most one.`;
+Rules: be concrete and use the numbers you are given. Describe what happens (incidents, poop reports, car break-ins), never judge groups of people by race, ethnicity, religion, income or housing status. No made-up facts. Plain text, no markdown. At most one emoji, and only 🦛, 💩 or 🎀.`;
 
 export async function take(id: string, city: CityStats, extra: { locals: RedditPost[]; spots: Place[]; news: NewsItem[] }) {
   return cached(`take:${id}:${city.updatedAt.slice(0, 10)}:${env.llm.provider}:${extra.locals.length}-${extra.spots.length}-${extra.news.length}:v3`, 12 * HOUR, async () => {
@@ -191,7 +205,10 @@ export async function rate(input: { hoodId: string; score: number; tags: string[
 }
 
 /* ---------- private vibe match ---------- */
-const PRIORITY_WEIGHTS: Record<string, Partial<Record<'safety' | 'clean' | 'car' | 'commute' | 'violent', number>>> = {
+type Factor = 'safety' | 'clean' | 'car' | 'commute' | 'violent' | 'food' | 'night_life';
+const PRIORITY_WEIGHTS: Record<string, Partial<Record<Factor, number>>> = {
+  food: { food: 3 },
+  nightlife: { night_life: 3 },
   night: { safety: 3, violent: 2 },
   clean: { clean: 3 },
   car: { car: 3 },
@@ -206,6 +223,8 @@ function priorityKey(p: string) {
   if (t.includes('car')) return 'car';
   if (t.includes('transit') || t.includes('commute')) return 'transit';
   if (t.includes('family')) return 'family';
+  if (t.includes('food')) return 'food';
+  if (t.includes('nightlife')) return 'nightlife';
   if (t.includes('quiet') || t.includes('park')) return 'quiet';
   return null;
 }
@@ -224,7 +243,7 @@ export async function ask(input: { about: string; priorities: string[]; workHood
   };
 
   // 1) Deterministic base fit from official numbers (judges can poke at it; it can't be talked into nonsense).
-  const w = { safety: 1, clean: 0.8, car: input.hasCar ? 1.5 : 0.3, commute: work ? 1 : 0, violent: input.lateNights ? 1.5 : 0.5 };
+  const w: Record<Factor, number> = { safety: 1, clean: 0.8, car: input.hasCar ? 1.5 : 0.3, commute: work ? 1 : 0, violent: input.lateNights ? 1.5 : 0.5, food: 0.3, night_life: 0 };
   for (const p of priorities) {
     const k = priorityKey(p);
     if (k) for (const [f, v] of Object.entries(PRIORITY_WEIGHTS[k])) (w as any)[f] += v;
@@ -235,7 +254,15 @@ export async function ask(input: { about: string; priorities: string[]; workHood
     return Object.fromEntries(sorted.map((id, i) => [id, i / (sorted.length - 1)])); // 0 = best (lowest)
   };
   const per1k = (n: number, id: string) => (n / Math.max(population(id) ?? 5000, 5000)) * 1000;
-  const r = {
+  // Food & nightlife come from each neighborhood's top Google Maps spots (context.dev), already cached.
+  const spotsByHood = await peekPrefix<Place[]>('spots:', ':v2');
+  const FOOD = /restaurant|cafe|café|coffee|bakery|taqueria|pizza|ramen|dim sum|deli|dessert|ice cream|bistro|eatery|noodle|sushi|dumpling/i;
+  const BARS = /bar|pub|brewery|cocktail|wine|club|lounge|tavern|saloon|music/i;
+  const quality = (ps: Place[] | undefined, re: RegExp) =>
+    (ps ?? []).filter((p) => p.category && re.test(p.category)).reduce((s, p) => s + Math.max(0, (p.rating ?? 4) - 3.9) * Math.log10(10 + p.reviews), 0);
+  const r: Record<Factor, Record<string, number>> = {
+    food: rankOf(Object.fromEntries(ids.map((id) => [id, -quality(spotsByHood[id], FOOD)]))),
+    night_life: rankOf(Object.fromEntries(ids.map((id) => [id, -quality(spotsByHood[id], BARS)]))),
     safety: rankOf(Object.fromEntries(ids.map((id) => [id, city.hoods[id].crime.ratio]))),
     violent: rankOf(Object.fromEntries(ids.map((id) => [id, per1k(city.hoods[id].crime.violent, id)]))),
     clean: rankOf(Object.fromEntries(ids.map((id) => [id, city.hoods[id].poop.ratio]))),
@@ -243,7 +270,7 @@ export async function ask(input: { about: string; priorities: string[]; workHood
     commute: rankOf(Object.fromEntries(ids.map((id) => [id, work ? kmBetween(id, work) : 0]))),
   };
   const total = Object.values(w).reduce((a, b) => a + b, 0) || 1;
-  const fitRaw = Object.fromEntries(ids.map((id) => [id, 1 - (Object.entries(w) as [keyof typeof r, number][]).reduce((s, [f, wt]) => s + wt * r[f][id], 0) / total]));
+  const fitRaw = Object.fromEntries(ids.map((id) => [id, 1 - (Object.entries(w) as [Factor, number][]).reduce((s, [f, wt]) => s + wt * r[f][id], 0) / total]));
   const order = [...ids].sort((a, b) => fitRaw[b] - fitRaw[a]);
   const scores: Record<string, number> = {};
   order.forEach((id, i) => (scores[id] = 5 - Math.min(4, Math.floor((i / order.length) * 5))));
@@ -253,7 +280,8 @@ export async function ask(input: { about: string; priorities: string[]; workHood
   const row = (id: string) => {
     const s = city.hoods[id];
     const c = (city as any).community?.[id];
-    return `${id} | ${hood(id)!.name} | ${hood(id)!.knownFor} | crime ${s.crime.grade} (${s.crime.ratio.toFixed(1)}x city) violent ${s.crime.violent} carBreakIns ${s.crime.carBreakIns} night ${Math.round(s.crime.nightShare * 100)}% | poop ${s.poop.score}/5 (${s.poop.ratio.toFixed(1)}x city)${c ? ` | neighbors ${c.avg}/5 (${c.n})` : ''}${work ? ` | ${kmBetween(id, work).toFixed(1)} km to work` : ''}`;
+    const top = (spotsByHood[id] ?? []).slice(0, 3).map((p) => `${p.name} ${p.rating}★`).join(', ');
+    return `${id} | ${hood(id)!.name} | ${hood(id)!.knownFor} | crime ${s.crime.grade} (${s.crime.ratio.toFixed(1)}x city) violent ${s.crime.violent} carBreakIns ${s.crime.carBreakIns} night ${Math.round(s.crime.nightShare * 100)}% | poop ${s.poop.score}/5 (${s.poop.ratio.toFixed(1)}x city)${c ? ` | neighbors ${c.avg}/5 (${c.n})` : ''}${work ? ` | ${kmBetween(id, work).toFixed(1)} km to work` : ''}${top ? ` | top spots: ${top}` : ''}`;
   };
   const table = shortlist.map(row);
 

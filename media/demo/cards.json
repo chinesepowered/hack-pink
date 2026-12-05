@@ -1,0 +1,8 @@
+[
+  {"id": "s1_hook", "step": "Poo Peng · SF", "title": "Which blocks are safe… and which are poopy?", "text": "A vibe check for all 41 San Francisco neighborhoods, built on official data."},
+  {"id": "s2_crime", "step": "1 · Crime stats", "title": "🚨 Real SFPD data", "text": "Incident reports from the last 90 days, compared per resident and per km² so big neighborhoods aren’t punished for being big.", "stats": [["10,324", "incidents"], ["2,066", "violent"], ["816", "car break-ins"]], "badge": "Official data · DataSF"},
+  {"id": "s3_poop", "step": "2 · Poop Factor", "title": "💩 The Poop Factor", "text": "Every human-waste and needle report from SF 311, plus anonymous neighbor ratings. Tips are cleaned privately before saving.", "stats": [["13,734", "poop reports"], ["714", "needle reports"], ["27×", "Tenderloin vs median"]], "badge": "Names, addresses & plates removed"},
+  {"id": "s4_receipts", "step": "3 · Receipts", "title": "🧾 Every score shows its receipts", "text": "Live Reddit threads, top Google Maps spots inside the real boundary, and fresh local news.", "badge": "Live web data by context.dev"},
+  {"id": "s5_match", "step": "4 · Vibe match", "title": "💖 Your private match", "text": "Scored from official data, explained by AI. What you type never touches our database; results stay on your phone.", "badge": "Private AI · TrustedRouter", "badgeTone": "mint"},
+  {"id": "s6_private", "step": "5 · Verified private", "title": "🛡️ Don’t trust us. Check.", "text": "Live hardware attestation: Google-signed, Intel TDX, debug off, secure boot, code hash = published release.", "badge": "qwen4-max · min_privacy = no_store · fails closed", "badgeTone": "mint"}
+]

@@ -1,0 +1,9 @@
+[
+  {"id": "s1_hook", "text": "Hi, I'm Poo Peng! Moving to San Francisco? Every Reddit thread says, it depends on the block. So which neighborhoods are actually safe... and which ones are, well... a little poopy?"},
+  {"id": "s2_crime", "text": "This is all forty-one San Francisco neighborhoods, colored by real S.F.P.D. incident reports from the last ninety days. I compare them per resident and per square kilometer, so big neighborhoods don't get punished for being big. Tap the Mission: grade F, about five times the city median, and nearly ninety car break-ins."},
+  {"id": "s3_poop", "text": "Now, the Poop Factor! I pull every human waste and needle report from S.F. three-one-one. That's almost fourteen thousand poop reports in ninety days. The Tenderloin? Twenty-seven times the city median. Locals rate their own blocks too, anonymously. And before any tip is saved, I privately remove names, addresses and license plates."},
+  {"id": "s4_receipts", "text": "Every score shows its receipts: crime by category, how much happens at night, and the trend versus last year. Then context dot dev brings in the real world, live: what locals say on Reddit, the best spots on Google Maps, and fresh news, like the city's new twelve million dollar safety plan for the Mission."},
+  {"id": "s5_match", "text": "Now the fun part! Tell me how you live. Safe walks home at night, great food, a job in SoMa. I score every neighborhood just for you. Your answers never touch our database, and your matches stay on your phone."},
+  {"id": "s6_private", "text": "Why so private? Because people tell me where they'll sleep at night. So every A.I. call runs Qwen four Max through TrustedRouter's attested gateway, with a no-store privacy floor that fails closed. And you don't have to trust us. Tap Verified, and we check the hardware proof, live."},
+  {"id": "s7_close", "text": "Poo Peng. Know the vibe before you move!"}
+]

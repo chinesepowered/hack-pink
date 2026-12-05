@@ -206,7 +206,7 @@ export default function HoodScreen() {
                   {p.title}
                 </P>
                 <P size={12} color={C.inkSoft}>
-                  r/{p.subreddit} · ▲ {fmt(p.score)} · 💬 {fmt(p.comments)} {p.postedAt ? `· ${ago(p.postedAt)}` : ''}
+                  r/{p.subreddit}{p.score ? ` · ▲ ${fmt(p.score)}` : ''} · 💬 {fmt(p.comments)} {p.postedAt ? `· ${ago(p.postedAt)}` : ''}
                 </P>
               </Pressable>
             ))}

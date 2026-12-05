@@ -1,8 +1,13 @@
 import snapshot from '@/assets/data/sf-stats.json';
+import { Platform } from 'react-native';
 import type { CityStats, FitResult, HoodDetail, TrustReport } from './types';
 
-/** Backend base URL, e.g. https://poopeng.vercel.app — set EXPO_PUBLIC_API_URL. Empty = offline snapshot only. */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/$/, '');
+/**
+ * Backend base URL, e.g. https://poopeng.vercel.app — set EXPO_PUBLIC_API_URL.
+ * The web build falls back to its own origin (app and API deployed together); native without a URL = offline snapshot.
+ */
+const fromEnv = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/$/, '');
+export const API_URL = fromEnv || (Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : '');
 
 export const SNAPSHOT = snapshot as unknown as CityStats;
 
