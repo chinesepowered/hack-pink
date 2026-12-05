@@ -3,10 +3,11 @@ import json, subprocess, os, sys
 os.chdir('/home/user/hack-pink/media')
 VO = sys.argv[1] if len(sys.argv) > 1 else 'raw/vo_pitch'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'poopeng_pitch.mp4'
-GAP, TAIL = 0.4, 2.5
+GAP, TAIL = 0.35, 2.0
+TEMPO = 1.025  # narration 2.5% faster (inaudible) keeps the cut under 2:00
 dur = json.load(open('demo/pitch_durations.json'))
 order = ['p1_problem', 'p2_solution', 'p3_crime', 'p4_poop', 'p5_receipts', 'p6_match', 'p7_private', 'p8_sponsors', 'p9_close']
-D = {s: dur[s] + (TAIL if s == 'p9_close' else GAP) for s in order}
+D = {s: dur[s] / TEMPO + (TAIL if s == 'p9_close' else GAP) for s in order}
 starts = {}
 for f in os.listdir('raw/rec_pitch'):
     if f.startswith('meta_'):
@@ -40,7 +41,7 @@ run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'raw/shot3.mp4', '-i', 'raw/sho
 parts.append(f'{P}/08.mp4')
 # close
 d9 = D['p9_close']
-run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'raw/shot5.mp4', '-loop', '1', '-t', f'{d9:.2f}', '-i', 'raw/cards/end.png', '-filter_complex',
+run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'raw/shot5.mp4', '-loop', '1', '-t', f'{d9:.2f}', '-i', 'raw/cards/pitch_end.png', '-filter_complex',
      f'[0:v]trim=0:{min(d9, 6):.2f},setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1,format=yuv420p[v];[1:v]format=rgba,fade=t=in:st=0.2:d=0.5:alpha=1[c];[v][c]overlay,fade=t=out:st={d9 - 0.6:.2f}:d=0.6:color=0xFFE6EF,format=yuv420p',
      '-t', f'{d9:.2f}', *enc, f'{P}/09.mp4'])
 parts.append(f'{P}/09.mp4')
@@ -50,7 +51,7 @@ run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f
 ins, flt = [], []
 for k, s in enumerate(order):
     ins += ['-i', f'{VO}/{s}.mp3']
-    flt.append(f'[{k}:a]aresample=48000,apad=pad_dur={TAIL if s == "p9_close" else GAP}[a{k}]')
+    flt.append(f'[{k}:a]aresample=48000,atempo={TEMPO},apad=pad_dur={TAIL if s == "p9_close" else GAP}[a{k}]')
 flt.append(''.join(f'[a{k}]' for k in range(len(order))) + f'concat=n={len(order)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=9[vo]')
 run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(flt), '-map', '[vo]', '-c:a', 'pcm_s16le', f'{P}/vo.wav'])
 # quiet Wan ambience bed under the cinematic parts

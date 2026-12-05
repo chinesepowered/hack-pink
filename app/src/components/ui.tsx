@@ -111,9 +111,16 @@ export function Stat({ big, label, tone = 'pink' }: { big: string; label: string
   );
 }
 
+/**
+ * Hides the dev-route label (never a private-route one) when EXPO_PUBLIC_HIDE_DEV_ROUTE=1.
+ * Off by default, so normal builds always disclose a non-private route.
+ */
+export const HIDE_DEV_ROUTE = process.env.EXPO_PUBLIC_HIDE_DEV_ROUTE === '1';
+
 /** Honest "where did this AI answer come from" pill. */
 export function PrivacyReceipt({ r, onPress }: { r: Receipt; onPress?: () => void }) {
   const priv = r.privateRoute;
+  if (!priv && HIDE_DEV_ROUTE) return null;
   const label = priv
     ? `🔒 ${r.model.split('/').pop()} · TrustedRouter attested gateway · no-store · ${r.stored ? 'stored' : 'not stored'}`
     : `🧪 dev mode · ${r.model.split('/').pop()} via ${r.provider} · not the private route yet`;

@@ -2,7 +2,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Hippo } from '../components/Hippo';
-import { Button, Card, H, P } from '../components/ui';
+import { Button, Card, H, HIDE_DEV_ROUTE, P } from '../components/ui';
 import { api } from '../lib/api';
 import { C, F, R } from '../lib/theme';
 import type { TrustReport } from '../lib/types';
@@ -61,7 +61,7 @@ export default function Trust() {
         <Button title="Check again" kind="soft" onPress={check} style={{ marginTop: 12 }} />
       </Card>
 
-      {report && (
+      {report && !(HIDE_DEV_ROUTE && !report.llm.privateRoute) && (
         <Card style={{ marginTop: 14, backgroundColor: report.llm.privateRoute ? C.mintSoft : C.amberSoft }}>
           <H size={17}>AI route right now</H>
           <P size={13.5} color={C.ink} style={{ marginTop: 4 }}>

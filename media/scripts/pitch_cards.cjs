@@ -61,16 +61,24 @@ const CARDS = {
   pitch_p6_match: phone({ step: 'Vibe match', title: '💖 Your private match', text: 'Scored from official data, explained by AI. What you type never touches our database.', chips: ['🌙 Safe walks home', '🍜 Food scene', '🚇 Near work'], badge: 'Private AI · TrustedRouter', tone: 'mint' }),
   pitch_p7_private: phone({ step: 'Verified private', title: '🛡️ Don’t trust us. Check.', text: 'Live hardware attestation: Google-signed, Intel TDX, debug off, secure boot, code hash matches the published release.', badge: 'qwen4-max · no-store floor · fails closed', tone: 'mint' }),
   pitch_sponsors: `<div style="position:absolute;inset:0;background:rgba(255,240,246,.88)"></div>${brand}
-    <div style="position:absolute;left:0;right:0;top:120px;text-align:center"><div class="step">Powered by</div><h1 style="font-size:84px">Built with our sponsors</h1></div>
-    <div style="position:absolute;left:110px;right:110px;top:380px;display:flex;gap:40px">
+    <div style="position:absolute;left:0;right:0;top:80px;text-align:center"><div class="step">Powered by</div><h1 style="font-size:80px">Built with our sponsors</h1></div>
+    <div style="position:absolute;left:150px;right:150px;top:285px;display:grid;grid-template-columns:1fr 1fr;gap:34px">
       ${[
-        ['🔒', 'TrustedRouter', 'Private AI', 'qwen4-max through a hardware-attested gateway · no-store floor that fails closed · Decide API · live attestation check in the app'],
+        ['🔒', 'TrustedRouter', 'Private AI', 'qwen4-max through a hardware-attested gateway · no-store floor that fails closed · Decide API · live attestation check'],
         ['🌐', 'context.dev', 'Live web data', 'Reddit, Google Maps and News parsers for all 41 neighborhoods · spots filtered to each real boundary'],
+        ['🚤', 'boat.dev', 'Research agents', 'One sandbox per neighborhood runs an AI research agent that writes a cited brief · keys stay out of the sandbox'],
         ['🎬', 'Runware', 'Trailer', 'Every trailer shot generated with Wan 3.0 — one consistent pink hippo across five scenes'],
-      ].map(([e, n, r, t]) => `<div style="flex:1;background:#fff;border-radius:40px;padding:40px 38px;box-shadow:0 20px 60px rgba(214,58,120,.18)">
-        <div style="font-size:64px">${e}</div><div style="font-family:F;font-size:60px;color:#D63A78;margin-top:10px">${n}</div>
-        <div style="font-family:N;font-size:30px;color:#3D1428;margin-top:6px">${r}</div><div style="font-family:M;font-size:28px;line-height:1.35;color:#7D5468;margin-top:16px">${t}</div></div>`).join('')}
+      ].map(([e, n, r, t]) => `<div style="background:#fff;border-radius:36px;padding:30px 36px;box-shadow:0 20px 60px rgba(214,58,120,.18);display:flex;gap:26px;align-items:flex-start">
+        <div style="font-size:64px;line-height:1">${e}</div>
+        <div><div style="font-family:F;font-size:52px;color:#D63A78;line-height:1.05">${n}</div>
+        <div style="font-family:N;font-size:28px;color:#3D1428;margin-top:6px">${r}</div><div style="font-family:M;font-size:26px;line-height:1.35;color:#7D5468;margin-top:12px">${t}</div></div></div>`).join('')}
     </div>`,
+  pitch_end: `<div style="position:absolute;left:100px;top:230px;width:980px">
+      <h1 style="font-family:F;font-size:190px;line-height:1;margin:0;color:#F2508F;-webkit-text-stroke:10px #fff;paint-order:stroke fill;text-shadow:0 14px 50px rgba(214,58,120,.45)">Poo Peng</h1>
+      <p style="font-family:F;font-size:58px;margin:26px 0 0;color:#fff;white-space:nowrap;text-shadow:0 4px 24px rgba(122,30,69,.65)">Know the vibe before you move.</p>
+      <span style="display:inline-block;margin-top:26px;font-family:N;font-size:34px;color:#7A1E45;background:rgba(255,255,255,.88);padding:12px 26px;border-radius:999px">🚨 Crime stats · 💩 Poop Factor · 🔒 Private AI</span>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:N;font-size:29px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)">Private AI by TrustedRouter · Live web data by context.dev · Research agents on boat.dev · Video: Runware Wan 3.0</div>`,
 };
 
 (async () => {
